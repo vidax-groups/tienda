@@ -1,0 +1,18 @@
+{
+  "name": "VIDAX Mayorista",
+  "short_name": "VIDAX",
+  "description": "Catálogo mayorista con envíos a toda Argentina. Pedí online y coordiná por WhatsApp.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#040711",
+  "theme_color": "#040711",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
