@@ -40,7 +40,6 @@
       overflow-x: hidden;
     }
 
-    /* HEADER */
     header {
       position: sticky;
       top: 0;
@@ -121,7 +120,6 @@
 
     .nav-links a:hover { color: var(--blue-glow); }
 
-    /* HERO */
     .hero {
       max-width: 900px;
       margin: 0 auto;
@@ -135,7 +133,7 @@
       height: auto;
       margin: 0 auto 14px;
       display: block;
-      filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.3));
+      border-radius: 12px;
     }
 
     .tag-top {
@@ -225,7 +223,6 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    /* SECTIONS */
     section {
       max-width: 1100px;
       margin: 0 auto;
@@ -253,7 +250,6 @@
       margin-bottom: 22px;
     }
 
-    /* CATEGORIAS GRID */
     .cat-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -280,7 +276,6 @@
     .cat-card h3 { font-size: 1rem; margin-bottom: 3px; }
     .cat-card p { font-size: 0.8rem; color: var(--text-muted); }
 
-    /* BUSCADOR Y FILTROS */
     .search-box {
       width: 100%;
       background: var(--bg-card);
@@ -321,7 +316,6 @@
       border-color: var(--blue-glow);
     }
 
-    /* PRODUCTOS GRID */
     .prod-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -385,7 +379,6 @@
       cursor: pointer;
     }
 
-    /* PASOS */
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -413,7 +406,6 @@
       margin-bottom: 12px;
     }
 
-    /* CONTACTO & FOOTER */
     .contact-box {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -435,7 +427,6 @@
       font-size: 0.82rem;
     }
 
-    /* MODAL CARRITO */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -543,14 +534,13 @@
 </head>
 <body>
 
-  <!-- ENCABEZADO -->
   <header>
     <div class="nav-top">
       <a href="#" class="brand">
-        <img src="icon.png" alt="VIDAX" onerror="this.style.display='none'" />
+        <img src="icon.png" alt="VIDAX" />
         <span>VIDAX</span>
       </a>
-      <button class="cart-btn" onclick="toggleCart()">
+      <button type="button" class="cart-btn" onclick="toggleCart()">
         🛒 Carrito <span class="cart-badge" id="cart-count">0</span>
       </button>
     </div>
@@ -562,9 +552,8 @@
     </nav>
   </header>
 
-  <!-- PORTADA -->
   <div class="hero">
-    <img src="logo.png" alt="VIDAX Logo" class="hero-logo" onerror="this.style.display='none'" />
+    <img src="logo.png" alt="VIDAX Logo" class="hero-logo" />
     <div class="tag-top">VENTA MAYORISTA • ENVÍOS A TODA ARGENTINA</div>
     <h1>Tu proveedor mayorista en un solo lugar.</h1>
     <p>Comprá por mayor sin moverte de tu casa. Armá tu pedido online, completá tus datos de envío y coordinamos el pago y despacho directo por WhatsApp.</p>
@@ -575,7 +564,7 @@
     </div>
 
     <div>
-      <button class="btn-install" id="installBtn" onclick="installPWA()">
+      <button type="button" class="btn-install" id="installBtn" onclick="installPWA()">
         📲 Instalar App VIDAX
       </button>
     </div>
@@ -587,7 +576,6 @@
     </div>
   </div>
 
-  <!-- CATEGORÍAS -->
   <section id="categorias">
     <div class="sec-label">Categorías</div>
     <h2 class="sec-title">Explorá el catálogo.</h2>
@@ -617,7 +605,6 @@
     </div>
   </section>
 
-  <!-- CATÁLOGO -->
   <section id="catalogo">
     <div class="sec-label">Catálogo</div>
     <h2 class="sec-title">Todos los productos.</h2>
@@ -626,17 +613,16 @@
     <input type="text" id="searchInput" class="search-box" placeholder="🔎 Buscar producto (ej: auriculares, combo, termo...)" oninput="renderProducts()" />
 
     <div class="filter-pills" id="filterPills">
-      <button class="pill active" onclick="setPill(this, 'Todos')">Todos</button>
-      <button class="pill" onclick="setPill(this, 'Electrónica')">Electrónica</button>
-      <button class="pill" onclick="setPill(this, 'Vapers')">Vapers</button>
-      <button class="pill" onclick="setPill(this, 'Bazar')">Bazar</button>
-      <button class="pill" onclick="setPill(this, 'Combos')">Combos</button>
+      <button type="button" class="pill active" onclick="setPill(this, 'Todos')">Todos</button>
+      <button type="button" class="pill" onclick="setPill(this, 'Electrónica')">Electrónica</button>
+      <button type="button" class="pill" onclick="setPill(this, 'Vapers')">Vapers</button>
+      <button type="button" class="pill" onclick="setPill(this, 'Bazar')">Bazar</button>
+      <button type="button" class="pill" onclick="setPill(this, 'Combos')">Combos</button>
     </div>
 
     <div class="prod-grid" id="productGrid"></div>
   </section>
 
-  <!-- CÓMO COMPRAR -->
   <section id="como-comprar">
     <div class="sec-label">Cómo comprar</div>
     <h2 class="sec-title">Tres pasos, sin vueltas.</h2>
@@ -661,7 +647,6 @@
     </div>
   </section>
 
-  <!-- CONTACTO -->
   <section id="contacto">
     <div class="sec-label">Contacto</div>
     <h2 class="sec-title">Hablemos.</h2>
@@ -684,7 +669,7 @@
       </div>
       <div>
         <p style="color:var(--silver); font-size:0.92rem; margin-bottom:14px;">¿Buscás algún producto en especial que no ves en el catálogo? Escribinos y te lo conseguimos por mayor.</p>
-        <a href="https://wa.me." target="_blank" class="btn-primary" style="display:inline-block;">Escribir por WhatsApp</a>
+        <button type="button" onclick="contactarDirecto()" class="btn-primary">Escribir por WhatsApp</button>
       </div>
     </div>
   </section>
@@ -693,12 +678,11 @@
     <p>© 2026 VIDAX Mayorista Argentina. Todos los derechos reservados.</p>
   </footer>
 
-  <!-- CARRITO DESPLEGABLE -->
   <div class="modal-bg" id="cartModal" onclick="if(event.target===this) toggleCart()">
     <div class="drawer">
       <div class="drawer-head">
         <h3>Tu Pedido Mayorista</h3>
-        <button class="close-btn" onclick="toggleCart()">✕</button>
+        <button type="button" class="close-btn" onclick="toggleCart()">✕</button>
       </div>
 
       <div id="cartItems"></div>
@@ -723,4 +707,16 @@
         </div>
         <div class="form-group">
           <label>Provincia, Localidad y Dirección completa *</label>
-          <textarea id="custAddress" rows="2" placeholder="Ej: Buenos Aires, Lanús, Av. San Martín 1234, CP 1824"></tex
+          <textarea id="custAddress" rows="2" placeholder="Ej: Buenos Aires, Lanús, Av. San Martín 1234, CP 1824"></textarea>
+        </div>
+
+        <button type="button" class="wa-submit" onclick="sendWhatsApp()">📲 Enviar pedido por WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "5492945915691";
+
+    function abrirChatWhatsApp(texto) {
+      const url = ["https://", "api.whatsapp", ".com/send?phone=", WHATSAPP_NUMBER, "&text=", encode
